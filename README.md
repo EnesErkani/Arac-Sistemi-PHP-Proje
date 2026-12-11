@@ -8,20 +8,13 @@ Bu proje, kullanıcıların kendi araç ilanlarını oluşturabildiği, güncell
 
 ## 🎥 Demo ve Tanıtım
 
-
-## 🚀 Canlı Demo
-
-- **Projeyi canlı ortamda test etmek için [Buraya Tıklayarak İnceleyebilirsiniz](http://95.130.171.20/~st24360859060/login.php).**
-
 Projenin nasıl çalıştığını, arayüzünü ve temel özelliklerini aşağıdaki videodan izleyebilirsiniz:
 
 [![Proje Tanıtım Videosu](https://img.youtube.com/vi/iHOZfFrCkhU/maxresdefault.jpg)](https://youtu.be/iHOZfFrCkhU)
 
-*(Yukarıdaki görsele tıklayarak YouTube üzerinden izleyebilirsiniz)*
+*(Görsele tıklayarak YouTube üzerinden izleyebilirsiniz.)*
 
-Projenin nasıl çalıştığını, arayüzünü ve temel özelliklerini aşağıdaki videodan da izleyebilirsiniz:
-
-[Proje Tanıtım Videosunu İzlemek İçin Tıklayın](https://youtu.be/iHOZfFrCkhU)
+> ℹ️ Proje, dönem boyunca üniversitenin sunucusunda yayındaydı. Bu sunucu artık kullanılamadığı için canlı demo kapalıdır. Projeyi aşağıdaki **Kurulum** adımlarıyla kendi bilgisayarınızda çalıştırabilirsiniz.
 
 ## 🎯 Projenin Amacı
 Geleneksel ve karmaşık ilan sistemlerinin aksine, kullanıcı deneyimini ön planda tutarak; araç bilgilerinin standardize edildiği, ilişkisel veritabanı mantığıyla kurgulanmış hızlı ve güvenilir bir platform sunmaktır.
@@ -35,6 +28,8 @@ Geleneksel ve karmaşık ilan sistemlerinin aksine, kullanıcı deneyimini ön p
 - **🛡️ Profil ve Güvenlik Yönetimi:** Kullanıcıların iletişim bilgilerini ve şifrelerini (eski şifre doğrulaması ile) güncelleyebileceği kontrol paneli.
 
 - **📝 Tam Kapsamlı CRUD İşlemleri:** Araç ekleme (Create), listeleme (Read), düzenleme (Update) ve kalıcı silme (Delete) operasyonları.
+
+- **🛡️ Ek Güvenlik Önlemleri:** Tüm çıktılarda `htmlspecialchars()` ile XSS koruması, girişte `session_regenerate_id()` ile oturum sabitleme koruması, silme işleminin POST ile yapılması ve sunucu tarafı form doğrulaması.
 
 - **🔍 Gelişmiş Dinamik Filtreleme:** Sahibinden.com mimarisinde; Fiyat aralığı, Araç Durumu, Yakıt, Vites, Kasa Tipi ve Şehir bazlı anlık SQL dinamik arama motoru.
 
@@ -50,6 +45,36 @@ Geleneksel ve karmaşık ilan sistemlerinin aksine, kullanıcı deneyimini ön p
 * **Backend:** PHP 8.x (Nesne Yönelimli Programlama - OOP)
 * **Veritabanı:** MySQL (PDO - PHP Data Objects kullanılarak SQL Injection koruması sağlanmıştır)
 * **Mimari Yapı:** Modüler tasarım (`classes/Auth.php`, `classes/VehicleManager.php`)
+
+---
+
+## ⚙️ Kurulum (XAMPP ile)
+
+1. [XAMPP](https://www.apachefriends.org/) kurun ve **Apache** ile **MySQL**'i başlatın.
+2. Bu repoyu `C:\xampp\htdocs\arac-sistemi` klasörüne indirin.
+3. `http://localhost/phpmyadmin` adresinde `arac_sistemi` adında yeni bir veritabanı oluşturun (karşılaştırma: `utf8mb4_turkish_ci`).
+4. Bu veritabanını seçip **İçe Aktar** sekmesinden `database.sql` dosyasını yükleyin. 81 il ve örnek ilanlar otomatik eklenir.
+5. `config.example.php` dosyasını kopyalayıp adını `config.php` yapın. XAMPP'in varsayılan ayarlarını kullanıyorsanız değişiklik gerekmez.
+6. Tarayıcıda `http://localhost/arac-sistemi/login.php` adresini açın.
+
+**Demo hesap:** kullanıcı adı `demo`, şifre `demo123`
+
+## 📁 Dosya Yapısı
+
+```
+classes/
+  Auth.php            # Giriş, kayıt, profil ve şifre işlemleri
+  VehicleManager.php  # Araç CRUD işlemleri ve dinamik filtreleme
+login.php / register.php / logout.php
+dashboard.php         # Araç ekleme
+my_vehicles.php       # Kullanıcının ilanları (düzenle / sil)
+edit_vehicle.php      # İlan düzenleme
+marketplace.php       # Tüm ilanlar + filtreleme
+profile.php           # Profil ve şifre değiştirme
+navbar.php            # Ortak menü (include)
+config.example.php    # Veritabanı ayar şablonu
+database.sql          # Tablo yapısı + 81 il + örnek veri
+```
 
 ---
 
